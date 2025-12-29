@@ -1,0 +1,162 @@
+:root {
+  --dsu-blue: #003366;
+  --dsu-gold: #f4b400;
+  --light-bg: rgba(255, 255, 255, 0.9);
+  --muted: #6b7280;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--dsu-blue), #004b8d);
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+/* Layout */
+.wrap {
+  width: min(1100px, 96%);
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 32px;
+  align-items: center;
+}
+
+/* Hero */
+.hero { padding: 46px; color: white; }
+.brand { display: flex; gap: 14px; align-items: center; }
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--dsu-gold), #ffd55a);
+  display: grid;
+  place-items: center;
+  color: var(--dsu-blue);
+  font-weight: 700;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+.univ { font-weight: 700; font-size: 14px; }
+.sub { font-size: 13px; color: rgba(255, 255, 255, 0.9); }
+h1 { margin: 18px 0 10px; font-size: 34px; line-height: 1.1; }
+.lead { color: rgba(255, 255, 255, 0.9); max-width: 55ch; margin-bottom: 18px; }
+.features { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.chip:hover { background: rgba(255, 255, 255, 0.25); transform: scale(1.05); }
+
+/* Card */
+.card {
+  background: var(--light-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  animation: slide-up 0.8s ease forwards;
+}
+.heading { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.title { font-weight: 700; font-size: 18px; color: var(--dsu-blue); }
+.subtitle { font-size: 13px; color: var(--muted); }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tabbtn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--dsu-blue);
+  background: transparent;
+  transition: all 0.4s ease;
+}
+.tabbtn.active {
+  background: linear-gradient(90deg, var(--dsu-blue), var(--dsu-gold));
+  color: white;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.form { display: none; opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+.form.active { display: block; opacity: 1; transform: translateY(0); }
+
+.field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+input:focus {
+  box-shadow: 0 6px 18px rgba(244, 180, 0, 0.2);
+  border-color: var(--dsu-gold);
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--dsu-blue), var(--dsu-gold));
+  color: white;
+  margin-top: 6px;
+  transition: 0.3s;
+}
+.btn:hover { transform: scale(1.03); }
+
+.muted { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.remember { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.small-link { font-size: 13px; color: var(--dsu-blue); text-decoration: none; }
+
+.profile { display: none; text-align: center; }
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--dsu-gold), var(--dsu-blue));
+  display: inline-grid;
+  place-items: center;
+  color: white;
+  font-weight: 700;
+  font-size: 22px;
+}
+.username { margin-top: 12px; font-weight: 700; }
+
+@media (max-width: 880px) {
+  .wrap { grid-template-columns: 1fr; }
+  .hero { order: 2; text-align: center; }
+}
+
+/* Animations */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fade-in 0.7s ease; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
